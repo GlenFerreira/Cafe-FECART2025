@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CAFÉ do AMANHÃ – Monte o café</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <span>CAFÉ do AMANHÃ</span>
+          <small>Use a I.A no cotidiano</small>
+        </div>
+      </div>
+      <div class="links">
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO / INTRO -->
+  <section class="hero" id="entenda">
+    <div class="hero-t">
+      <h1>Entenda como você pode montar o seu <span class="em">CAFÉ da MANHÃ</span></h1>
+      <div class="hero-steps">
+        <div class="chip">1) Liste os itens que deseja incluir</div>
+        <div class="chip">2) Veja o <strong>preço atual</strong> somando automaticamente</div>
+        <div class="chip">3) Projete o <strong>preço do seu café</strong> para o futuro</div>
+      </div>
+    </div>
+    <div class="hero-i">
+      <div class="img"><img src="img/output.png"></div>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="wrap">
+    <!-- MONTE O CAFÉ -->
+    <section class="card" id="monte" aria-labelledby="h-monte">
+      <h2 id="h-monte">Monte o seu CAFÉ</h2>
+      <div class="body" id="items">
+        <div class="item" data-id="pao">
+          <input type="checkbox" id="chk-pao" aria-label="Usar Pão (francês)" />
+          <label for="chk-pao">Pão (francês)<br><small>unid</small></label>
+          <div class="qty">
+            <button aria-label="Diminuir" data-act="dec" data-id="pao">–</button>
+            <input type="text" min="0" step="1" value="0" id="qty-pao" />
+            <button aria-label="Aumentar" data-act="inc" data-id="pao">+</button>
+          </div>
+          <input type="number" min="0" step="0.01" value="1.50" id="prc-pao" title="Preço por unid" />
+        </div>
+
+        <div class="item" data-id="ovos">
+          <input type="checkbox" id="chk-ovos" aria-label="Usar Ovos (dúzia)" />
+          <label for="chk-ovos">Ovos (dúzia)<br><small>dúzia</small></label>
+          <div class="qty">
+            <button aria-label="Diminuir" data-act="dec" data-id="ovos">–</button>
+            <input type="text" min="0" step="1" value="0" id="qty-ovos" />
+            <button aria-label="Aumentar" data-act="inc" data-id="ovos">+</button>
+          </div>
+          <input type="number" min="0" step="0.01" value="12.00" id="prc-ovos" title="Preço por dúzia" />
+        </div>
+
+        <div class="item" data-id="frios">
+          <input type="checkbox" id="chk-frios" aria-label="Usar Frios" />
+          <label for="chk-frios">Frios<br><small>100 g</small></label>
+          <div class="qty">
+            <button aria-label="Diminuir" data-act="dec" data-id="frios">–</button>
+            <input type="text" min="0" step="1" value="0" id="qty-frios" />
+            <button aria-label="Aumentar" data-act="inc" data-id="frios">+</button>
+          </div>
+          <input type="number" min="0" step="0.01" value="6.50" id="prc-frios" title="Preço por 100 g" />
+        </div>
+
+        <div class="item" data-id="frutas">
+          <input type="checkbox" id="chk-frutas" aria-label="Usar Frutas da estação" />
+          <label for="chk-frutas">Frutas da estação<br><small>unid</small></label>
+          <div class="qty">
+            <button aria-label="Diminuir" data-act="dec" data-id="frutas">–</button>
+            <input type="text" min="0" step="1" value="0" id="qty-frutas" />
+            <button aria-label="Aumentar" data-act="inc" data-id="frutas">+</button>
+          </div>
+          <input type="number" min="0" step="0.01" value="3.00" id="prc-frutas" title="Preço por unid" />
+        </div>
+
+        <div class="item" data-id="manteiga">
+          <input type="checkbox" id="chk-manteiga" aria-label="Usar Manteiga" />
+          <label for="chk-manteiga">Manteiga<br><small>100 g</small></label>
+          <div class="qty">
+            <button aria-label="Diminuir" data-act="dec" data-id="manteiga">–</button>
+            <input type="text" min="0" step="1" value="0" id="qty-manteiga" />
+            <button aria-label="Aumentar" data-act="inc" data-id="manteiga">+</button>
+          </div>
+          <input type="number" min="0" step="0.01" value="2.50" id="prc-manteiga" title="Preço por 100 g" />
+        </div>
+
+        <div class="item" data-id="tapioca">
+          <input type="checkbox" id="chk-tapioca" aria-label="Usar Tapioca" />
+          <label for="chk-tapioca">Tapioca<br><small>porção</small></label>
+          <div class="qty">
+            <button aria-label="Diminuir" data-act="dec" data-id="tapioca">–</button>
+            <input type="text" min="0" step="1" value="0" id="qty-tapioca" />
+            <button aria-label="Aumentar" data-act="inc" data-id="tapioca">+</button>
+          </div>
+          <input type="number" min="0" step="0.01" value="4.00" id="prc-tapioca" title="Preço por porção" />
+        </div>
+
+        <div class="item" data-id="cereais">
+          <input type="checkbox" id="chk-cereais" aria-label="Usar Cereais" />
+          <label for="chk-cereais">Cereais<br><small>porção</small></label>
+          <div class="qty">
+            <button aria-label="Diminuir" data-act="dec" data-id="cereais">–</button>
+            <input type="text" min="0" step="1" value="0" id="qty-cereais" />
+            <button aria-label="Aumentar" data-act="inc" data-id="cereais">+</button>
+          </div>
+          <input type="number" min="0" step="0.01" value="5.00" id="prc-cereais" title="Preço por porção" />
+        </div>
+
+        <div class="item" data-id="leite">
+          <input type="checkbox" id="chk-leite" aria-label="Usar Leite" />
+          <label for="chk-leite">Leite<br><small>1 L</small></label>
+          <div class="qty">
+            <button aria-label="Diminuir" data-act="dec" data-id="leite">–</button>
+            <input type="text" min="0" step="1" value="0" id="qty-leite" />
+            <button aria-label="Aumentar" data-act="inc" data-id="leite">+</button>
+          </div>
+          <input type="number" min="0" step="0.01" value="5.50" id="prc-leite" title="Preço por 1 L" />
+        </div>
+
+        <div class="item" data-id="cafe">
+          <input type="checkbox" id="chk-cafe" aria-label="Usar Café" />
+          <label for="chk-cafe">Café<br><small>porção</small></label>
+          <div class="qty">
+            <button aria-label="Diminuir" data-act="dec" data-id="cafe">–</button>
+            <input type="text" min="0" step="1" value="0" id="qty-cafe" />
+            <button aria-label="Aumentar" data-act="inc" data-id="cafe">+</button>
+          </div>
+          <input type="number" min="0" step="0.01" value="2.00" id="prc-cafe" title="Preço por porção" />
+        </div>
+
+        <div class="item" data-id="achoc">
+          <input type="checkbox" id="chk-achoc" aria-label="Usar Achocolatado" />
+          <label for="chk-achoc">Achocolatado<br><small>porção</small></label>
+          <div class="qty">
+            <button aria-label="Diminuir" data-act="dec" data-id="achoc">–</button>
+            <input type="text" min="0" step="1" value="0" id="qty-achoc" />
+            <button aria-label="Aumentar" data-act="inc" data-id="achoc">+</button>
+          </div>
+          <input type="number" min="0" step="0.01" value="2.50" id="prc-achoc" title="Preço por porção" />
+        </div>
+      </div>
+      <div class="body">
+        <div class="total" aria-live="polite">
+          <div>
+            <div class="now">Preço total atual</div>
+            <div class="big" id="totalNow">R$ 0,00</div>
+          </div>
+          <div class="cta">
+            <button class="btn ghost" id="clear">Limpar seleção</button>
+            <button class="btn brand" id="fakeGen" onclick="enviarImagem()">Gerar imagem</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIOne O AMANHÃ -->
+    <section class="card" id="amanha" aria-labelledby="h-amanha">
+      <h2 id="h-amanha">Visione o AMANHÃ</h2>
+      <div class="body">
+        <div class="row">
+          <label for="year">Selecione o ano</label>
+          <select id="year"></select>
+          <label for="rate">Inflação anual (%):</label>
+          <input id="rate" class="rate" type="number" min="0" step="0.1" value="4.5" />
+        </div>
+        <div class="scenarios" aria-label="Cenários rápidos">
+          <button class="scenario" data-rate="3">Conservador 3%</button>
+          <button class="scenario active" data-rate="4.5">IPCA médio 4,5%</button>
+          <button class="scenario" data-rate="7">Pessimista 7%</button>
+        </div>
+        <div class="total" style="margin-top:14px">
+          <div>
+            <div class="now">Preço do seu café (no ano escolhido)</div>
+            <div class="big" id="totalFuture">R$ 0,00</div>
+            <div class="now" id="yearsAhead">‑</div>
+          </div>
+          <div class="cta">
+            <button class="btn ghost" id="copyLink">Copiar link com seleção</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2025 – Projeto independente. Este código é livre para uso e adaptação.</div>
+  </footer>
+
+  <script src="javascript.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  
+</body>
+
+</html>
