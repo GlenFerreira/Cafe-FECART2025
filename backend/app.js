@@ -16,13 +16,11 @@ app.get('/criarImagem',  async (req, res) => {
     "black-forest-labs/flux-schnell",
     {
       input: {
-        prompt: `Faça uma imagem com os seguintes ingredientes: ${req.imagem}`
+        prompt: `Faça uma imagem com os seguintes ingredientes: ${req.query.imagem}. Sobre esses ingredientes, faça uma imagem que seja capaz de mostrar todos os itens citados, criando uma imagem que ficaria em cardápios de restaurantes, atraindo os clientes.`
       },
     }
   );
   await writeFile("../frontend/img/output.png", output);
-  res.send("output.png")
-  console.log(req.imagem);
 })
 
 app.listen(3000);

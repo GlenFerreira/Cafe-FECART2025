@@ -32,12 +32,12 @@ const state = {
 // Função para imprimir itens selecionados:
 function printSelectedItems() {
     const selectedItems = CATALOG
-      .filter(item => state.items[item.id]?.enabled)
-      .map(item => item.name);
-  
+        .filter(item => state.items[item.id]?.enabled)
+        .map(item => item.name);
+
     itensSelecionados(selectedItems);
-  }
-  
+}
+
 
 //Função para remover os itens selecionados
 
@@ -47,20 +47,22 @@ let inputUsuario;
 function itensSelecionados(itens) {
 
     inputUsuario = itens.join(', ');
-    console.log(inputUsuario);
+    return inputUsuario;
+}
 
-    function enviarImagem(){
-        axios({
-            method: "get",
-            url: "http://localhost:3000/",
-            params: {
-                imagem: inputUsuario
-            }
-        })
-            .then(function (response) {
-                console.log('Deu bom!.')
-            });
-    }
+function enviarImagem() {
+
+    const itens = inputUsuario;
+
+    console.log(itens);
+
+    axios({
+        method: "get",
+        url: "http://localhost:3000/criarImagem",
+        params: {
+            imagem: itens
+        }
+    });
 }
 
 
@@ -153,7 +155,7 @@ function setupItemEvents() {
             qty.addEventListener('input', () => {
                 const s = state.items[it.id] || { enabled: false, price: it.price };
                 s.qty = Number(qty.value) || 0;
-            
+
                 if (s.qty <= 0) {
                     s.enabled = false;
                     s.qty = 0;
@@ -166,12 +168,12 @@ function setupItemEvents() {
                     qty.disabled = false;
                     $(`#prc-${it.id}`).disabled = false;
                 }
-            
+
                 state.items[it.id] = s;
                 printSelectedItems();
                 calc(); saveToURL();
             });
-            
+
         }
 
         if (prc) {
@@ -211,7 +213,7 @@ function setupItemEvents() {
                 prc.disabled = false;
                 console.log(`Item ativado: ${(CATALOG.find(i => i.id === id) || {}).name}`);
             }
-            
+
 
             // Imprimir todos os itens selecionados
             printSelectedItems();
@@ -273,20 +275,6 @@ function setupActions() {
         console.log('Todos os itens foram limpos');
         printSelectedItems();
     });
-    $('#fakeGen').addEventListener('click', async () => {
-        const prompt = montarPrompt(state, CATALOG);
-        const imgUrl = await gerarImagemGemini(prompt);
-        if (imgUrl) {
-            const box = document.querySelector('.hero-i .img');
-            box.innerHTML = `<img src="${imgUrl}" alt="Café da manhã gerado" style="max-width:100%; border-radius:12px"/>`;
-        }
-    });
-    $('#rate').addEventListener('input', () => { state.rate = Number($('#rate').value) || 0; calc(); saveToURL(); })
-    $('#copyLink').addEventListener('click', async () => {
-        saveToURL();
-        try { await navigator.clipboard.writeText(location.href); alert('Link copiado!'); }
-        catch { alert('Não foi possível copiar. Copie manualmente a URL da barra do navegador.'); }
-    })
 }
 
 // Init
