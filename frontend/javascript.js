@@ -51,10 +51,15 @@ function itensSelecionados(itens) {
 }
 
 function enviarImagem() {
-
     const itens = inputUsuario;
 
-    console.log(itens);
+    console.log('🍳 Enviando ingredientes:', itens);
+
+    // Mostrar loading
+    const btn = document.getElementById('fakeGen');
+    const originalText = btn.textContent;
+    btn.textContent = '⏳ Gerando...';
+    btn.disabled = true;
 
     axios({
         method: "get",
@@ -62,6 +67,32 @@ function enviarImagem() {
         params: {
             imagem: itens
         }
+    })
+    .then(response => {
+        console.log('✅ Resposta do servidor:', response.data);
+        
+        if (response.data.success) {
+            // Atualizar a imagem na página
+            const img = document.querySelector('.hero-i .img img');
+            if (img) {
+                // Forçar reload da imagem
+                img.src = `img/output.png?t=${Date.now()}`;
+            }
+            
+            // Mostrar mensagem de sucesso
+            alert('🎉 Imagem gerada com sucesso!');
+        } else {
+            throw new Error(response.data.error || 'Erro desconhecido');
+        }
+    })
+    .catch(error => {
+        console.error('❌ Erro ao gerar imagem:', error);
+        alert('❌ Erro ao gerar imagem: ' + (error.response?.data?.error || error.message));
+    })
+    .finally(() => {
+        // Restaurar botão
+        btn.textContent = originalText;
+        btn.disabled = false;
     });
 }
 
